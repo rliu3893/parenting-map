@@ -37,14 +37,13 @@ textarea{width:100%;min-height:64px;border:1px solid rgba(60,50,40,0.12);border-
 a{color:#46617E}.close{position:absolute;right:14px;top:12px}
 footer{font-size:12px;color:#6B6258;line-height:1.7;padding:16px 4px}
 select{font:inherit;padding:7px 10px;border:1px solid rgba(60,50,40,0.12);border-radius:999px;background:#FFFDF9;color:#2C2621;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
-#events{position:relative;background:#FFFDF9;border:1px solid rgba(60,50,40,0.08);border-radius:18px;box-shadow:0 2px 8px rgba(0,0,0,0.04);padding:17px 14px 7px;margin:6px 0 14px}
+#events{position:relative;background:#FFFDF9;border:1px solid rgba(60,50,40,0.08);border-radius:18px;box-shadow:0 2px 8px rgba(0,0,0,0.04);padding:12px 14px 7px;margin:6px 0 14px}
 #events[hidden]{display:none}
-#events::before{content:"";position:absolute;top:-11px;left:50%;width:118px;height:22px;transform:translateX(-50%) rotate(-2deg);background:repeating-linear-gradient(45deg,#E9B44C99 0 8px,#F3D08A99 8px 16px);border-left:2px dashed #FFF8EA;border-right:2px dashed #FFF8EA}
 #events summary{cursor:pointer;list-style:none;font-family:"Noto Serif TC","Songti TC",serif;font-size:18px;font-weight:700;letter-spacing:.05em;display:flex;align-items:center;gap:8px}
 #events summary::-webkit-details-marker{display:none}
 #events summary::after{content:"▾";font-size:14px;color:#6B6258}
 #events:not([open]) summary::after{content:"▸"}
-.ev-stamp{display:inline-block;background:#C96F4A;color:#FFF7EA;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px 8px 5px 9px;transform:rotate(-3deg);letter-spacing:.1em}
+.ev-stamp{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;background:#F3E2D8;color:#B4552D;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:14px;font-weight:700;border-radius:9px;flex:none}
 .ev-count{margin-left:auto;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:12px;font-weight:400;color:#6B6258;letter-spacing:0}
 .ev-row{border-bottom:1px dashed rgba(60,50,40,0.14)}
 .ev-row:last-child{border-bottom:none}
@@ -62,15 +61,22 @@ select{font:inherit;padding:7px 10px;border:1px solid rgba(60,50,40,0.12);border
 .ev-detail[hidden]{display:none}
 .ev-hl{margin:2px 0 6px}
 .ev-link{display:inline-block;font-size:13px;font-weight:700;text-decoration:none;border:1px solid #46617E66;border-radius:999px;padding:5px 12px;color:#46617E;background:#FFFDF9}
+#filterBtn{position:relative;flex:none;width:44px;height:42px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:14px}
+#filterBtn .badge{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:999px;background:#C0562F;color:#FFF7EA;font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 4px}
+#filterBtn .badge.show{display:inline-flex}
+#filterPanel{margin-top:9px;background:#FFFDF9;border:1px solid rgba(60,50,40,0.08);border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,0.04);padding:11px 12px}
+#filterPanel[hidden]{display:none}
+#filterPanel .flabel{font-size:12px;color:#6B6258;margin:2px 2px 7px}
 </style></head><body>
 <header><div class="inforow"><svg class="appicon" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#FBF3E4"/><circle cx="392" cy="118" r="42" fill="#E9B44C"/><path d="M44 404 Q150 330 252 392 Q356 452 468 382 L468 456 Q256 480 44 458 Z" fill="#7A8B5A"/><path d="M256 92 C176 92 122 150 122 224 C122 322 256 430 256 430 C256 430 390 322 390 224 C390 150 336 92 256 92 Z" fill="#C96F4A" stroke="#4A3525" stroke-width="12" stroke-linejoin="round"/><circle cx="256" cy="222" r="76" fill="#FFF8EA" stroke="#4A3525" stroke-width="10"/><path d="M256 268 V216" stroke="#5F7350" stroke-width="12" stroke-linecap="round"/><path d="M256 224 C226 224 204 204 200 172 C232 176 252 194 256 224 Z" fill="#7A8B5A" stroke="#4A3525" stroke-width="8" stroke-linejoin="round"/><path d="M256 210 C256 180 274 158 304 150 C306 184 288 206 256 210 Z" fill="#93A86B" stroke="#4A3525" stroke-width="8" stroke-linejoin="round"/></svg><span class="ttl">親子地圖</span><span class="cnt">共 645 個地點</span></div>
-<div class="row"><input type="search" id="q" placeholder="搜尋名稱、地址、附註">
-<button class="primary" id="dice">今天去哪</button></div>
+<div class="row"><input type="search" id="q" placeholder="搜尋地點">
+<button class="primary" id="dice">🎲 今天去哪</button>
+<button id="filterBtn" aria-label="篩選" aria-expanded="false" title="篩選"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2C2621" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2.2" fill="#FFFDF9"/><circle cx="9" cy="12" r="2.2" fill="#FFFDF9"/><circle cx="17" cy="17" r="2.2" fill="#FFFDF9"/></svg><span class="badge" id="filterBadge"></span></button></div>
 <div class="row" id="areas" style="margin-top:9px"></div>
-<div class="row" style="margin-top:9px"><select id="cat"></select>
+<div id="filterPanel" hidden><div class="flabel">分類與快標</div><div class="row"><select id="cat"></select>
 <button id="supply" aria-pressed="false">隱藏生活補給</button><button id="favOnly">只看收藏</button></div>
-<div class="row" id="qtags" style="margin-top:9px"></div></header>
-<main><details id="events" open hidden><summary>今日限定親子活動<span class="ev-stamp">限定</span><span class="ev-count" id="evCount"></span></summary><div id="evList"></div></details>
+<div class="row" id="qtags" style="margin-top:9px"></div></div></header>
+<main><details id="events" open hidden><summary><span class="ev-stamp">限</span>今日限定親子活動<span class="ev-count" id="evCount"></span></summary><div id="evList"></div></details>
 <div class="meta" id="meta"></div><div id="list"></div>
 <footer>來源：Google Maps 珍藏清單「快樂育兒探險隊」（1G痛痛快樂每一天）＋ Threads 親子推薦海巡新增，僅供個人使用。<br>
 共 645 個地點・資料更新 2026-12-26<br><br>
@@ -112,6 +118,7 @@ function render(){
  document.getElementById('supply').classList.toggle('on',showSupply);
  document.getElementById('favOnly').classList.toggle('on',favOnly);
  document.querySelectorAll('#qtags button').forEach(b=>b.classList.toggle('on',b.dataset.t===qtag));
+ const fN=(cat!=='all')+showSupply+favOnly+(qtag?1:0),fb=document.getElementById('filterBadge');fb.textContent=fN;fb.classList.toggle('show',fN>0);
  const r=pool();
  const supplyN=PLACES.filter(p=>p.category==='supply'&&(area!=='north_metro'||METRO.includes(p.city))&&(area!=='taiwan'||p.region!=='overseas')&&(area!=='overseas'||p.region==='overseas')).length;
  const supBtn=document.getElementById('supply');
@@ -141,6 +148,7 @@ document.getElementById('cat').onchange=e=>{cat=e.target.value;render()};
 document.getElementById('q').oninput=e=>{query=e.target.value.trim().toLowerCase();render()};
 document.getElementById('supply').onclick=()=>{showSupply=!showSupply;render()};
 document.getElementById('favOnly').onclick=()=>{favOnly=!favOnly;render()};
+document.getElementById('filterBtn').onclick=()=>{const fp=document.getElementById('filterPanel');fp.hidden=!fp.hidden;document.getElementById('filterBtn').setAttribute('aria-expanded',String(!fp.hidden))};
 document.getElementById('dice').onclick=()=>{let r=pool().filter(p=>p.category!=='supply'&&!st(p.id).visited&&p.id!==lastPick);if(!r.length){alert('目前篩選下沒有可抽的地點');return}const p=r[Math.floor(Math.random()*r.length)];lastPick=p.id;openD(p.id)};
 document.getElementById('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,1)],{type:'application/json'}));a.download='parenting-state.json';a.click()};
 document.getElementById('imp').onclick=()=>document.getElementById('impFile').click();
@@ -164,18 +172,17 @@ function eventDateLabel(ev){const r=eventRange(ev);if(!r)return '';
  return r.s===r.e?fmtEvDate(r.s):fmtEvDate(r.s)+'–'+fmtEvDate(r.e)}
 function feeClass(fee){fee=String(fee||'');return fee.includes('免費')?'free':fee.includes('預約')?'book':(fee.includes('購票')||fee.includes('付費'))?'ticket':''}
 function renderEvents(list,today){
- document.getElementById('evCount').textContent=list.length+' 場・未來 7 天';
+ document.getElementById('evCount').textContent=list.length+' 場';
  document.getElementById('evList').innerHTML=list.map((ev,i)=>{
   const name=ev.name||ev.title||'未命名活動';
   const city=ev.city||'',loc=ev.location||ev.venue||'';
   const place=[city,loc&&city&&loc.startsWith(city)?loc.slice(city.length):loc].filter(Boolean).join('・');
   const fee=ev.fee||ev.cost||'',hl=ev.highlight||ev.toddler_highlight||'';
   const url=ev.url||ev.source_url||'';
-  const r=eventRange(ev),todayTag=r&&r.s<=today&&today<=r.e?'<span class="ev-stamp">今日</span>':'';
   return '<div class="ev-row"><button class="ev-head" type="button" aria-expanded="false">'
-   +'<span class="ev-top"><span class="ev-date">'+esc(eventDateLabel(ev))+'</span>'+todayTag
+   +'<span class="ev-top"><span class="ev-date">'+esc(eventDateLabel(ev))+'</span>'
    +(fee?'<span class="ev-fee '+feeClass(fee)+'">'+esc(fee)+'</span>':'')
-   +'<span class="ev-chev">▸</span></span>'
+   +'<span class="ev-chev">▾</span></span>'
    +'<span class="ev-main"><span class="ev-name">'+esc(name)+'</span>'
    +(place?'<span class="ev-place">'+esc(place)+'</span>':'')+'</span></button>'
    +'<div class="ev-detail" hidden>'
@@ -186,7 +193,7 @@ function renderEvents(list,today){
  document.querySelectorAll('.ev-head').forEach(btn=>{btn.onclick=()=>{
   const d=btn.nextElementSibling,open=d.hidden;
   d.hidden=!open;btn.setAttribute('aria-expanded',String(open));
-  btn.querySelector('.ev-chev').textContent=open?'▾':'▸';}})}
+  btn.querySelector('.ev-chev').textContent=open?'▴':'▾';}})}
 async function loadEvents(){
  const box=document.getElementById('events');
  try{
