@@ -13,7 +13,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#F6F2E9;color:#2C2621;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 header{position:sticky;top:0;background:#F6F2E9f5;backdrop-filter:blur(6px);padding:10px 16px 10px;border-bottom:1px solid rgba(60,50,40,0.08);z-index:5}
-.inforow{display:flex;align-items:baseline;gap:8px;margin:0 2px 9px;font-size:13px;color:#6B6258}.inforow .ttl{font-family:"Noto Serif TC","Songti TC",serif;font-size:15px;font-weight:700;color:#2C2621;letter-spacing:.04em}.inforow .cnt{margin-left:auto;background:#FFFDF9;border:1px solid rgba(60,50,40,0.08);border-radius:999px;padding:2px 10px;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.inforow{display:flex;align-items:center;gap:9px;margin:0 2px 10px;font-size:13px;color:#6B6258}.inforow .appicon{width:30px;height:30px;flex:none;border-radius:8px}.inforow .ttl{font-size:17px;font-weight:700;color:#2C2621;letter-spacing:.06em}.inforow .cnt{margin-left:auto;background:#FFFDF9;border:1px solid rgba(60,50,40,0.08);border-radius:999px;padding:2px 10px;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
 h1 .appicon{width:40px;height:40px;vertical-align:-9px;margin-right:8px;border-radius:10px}
 h1 .stamp{display:inline-block;background:#C96F4A;color:#FFF7EA;font-size:12px;padding:2px 7px;border-radius:4px 8px 5px 9px;vertical-align:middle;margin-left:8px;transform:rotate(-3deg)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -63,7 +63,7 @@ select{font:inherit;padding:7px 10px;border:1px solid rgba(60,50,40,0.12);border
 .ev-hl{margin:2px 0 6px}
 .ev-link{display:inline-block;font-size:13px;font-weight:700;text-decoration:none;border:1px solid #46617E66;border-radius:999px;padding:5px 12px;color:#46617E;background:#FFFDF9}
 </style></head><body>
-<header><div class="inforow"><span class="ttl">親子地點手帳</span><span class="cnt">共 645 個地點</span></div>
+<header><div class="inforow"><svg class="appicon" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#FBF3E4"/><circle cx="392" cy="118" r="42" fill="#E9B44C"/><path d="M44 404 Q150 330 252 392 Q356 452 468 382 L468 456 Q256 480 44 458 Z" fill="#7A8B5A"/><path d="M256 92 C176 92 122 150 122 224 C122 322 256 430 256 430 C256 430 390 322 390 224 C390 150 336 92 256 92 Z" fill="#C96F4A" stroke="#4A3525" stroke-width="12" stroke-linejoin="round"/><circle cx="256" cy="222" r="76" fill="#FFF8EA" stroke="#4A3525" stroke-width="10"/><path d="M256 268 V216" stroke="#5F7350" stroke-width="12" stroke-linecap="round"/><path d="M256 224 C226 224 204 204 200 172 C232 176 252 194 256 224 Z" fill="#7A8B5A" stroke="#4A3525" stroke-width="8" stroke-linejoin="round"/><path d="M256 210 C256 180 274 158 304 150 C306 184 288 206 256 210 Z" fill="#93A86B" stroke="#4A3525" stroke-width="8" stroke-linejoin="round"/></svg><span class="ttl">親子地圖</span><span class="cnt">共 645 個地點</span></div>
 <div class="row"><input type="search" id="q" placeholder="搜尋名稱、地址、附註">
 <button class="primary" id="dice">今天去哪</button></div>
 <div class="row" id="areas" style="margin-top:9px"></div>
