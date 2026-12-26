@@ -67,7 +67,8 @@ select{font:inherit;padding:8px;border:2px solid #3E3428;border-radius:12px 16px
 <button class="primary" id="dice">今天去哪</button></div>
 <div class="row" id="areas" style="margin-top:9px"></div>
 <div class="row" style="margin-top:9px"><select id="cat"></select>
-<button id="supply">生活補給</button><button id="favOnly">只看收藏</button></div></header>
+<button id="supply">生活補給</button><button id="favOnly">只看收藏</button></div>
+<div class="row" id="qtags" style="margin-top:9px"></div></header>
 <main><details id="events" open hidden><summary>今日限定親子活動<span class="ev-stamp">限定</span><span class="ev-count" id="evCount"></span></summary><div id="evList"></div></details>
 <div class="meta" id="meta"></div><div id="list"></div>
 <footer>來源：Google Maps 珍藏清單「快樂育兒探險隊」（1G痛痛快樂每一天）＋ Threads 親子推薦海巡新增，僅供個人使用。<br>
@@ -80,13 +81,32 @@ const PLACES=[{"name": "Stay樂待親子共融空間 (桃園水岸店)", "rating
 const CATS={indoor:['親子室內館','#46617E'],park:['公園戶外','#7A8B5A'],dining:['親子餐飲','#C96F4A'],nature:['自然牧場','#8A7B3F'],culture:['圖書館文化','#7A5A7E'],stay:['親子住宿','#A05A6B'],supply:['生活補給','#8A8378'],unknown:['未分類','#8A8378']};
 const AREAS=[['nearby','附近'],['north_metro','北北基桃'],['taiwan','全台'],['overseas','海外']];
 const METRO=['臺北市','台北市','新北市','基隆市','桃園市'];
-let area='north_metro',cat='all',showSupply=false,favOnly=false,query='',base={lat:25.1276,lng:121.7392,label:'距基隆'},lastPick=null;
+let area='north_metro',cat='all',showSupply=false,favOnly=false,query='',qtag='',base={lat:25.1276,lng:121.7392,label:'距基隆'},lastPick=null;
 let state={};try{state=JSON.parse(localStorage.getItem('parenting-state')||'{}')}catch(e){state={}}
 const save=()=>localStorage.setItem('parenting-state',JSON.stringify(state));
 const st=id=>state[id]||(state[id]={});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function dist(p){if(p.lat==null)return null;const R=6371,dLa=(p.lat-base.lat)*Math.PI/180,dLo=(p.lng-base.lng)*Math.PI/180,a=Math.sin(dLa/2)**2+Math.cos(base.lat*Math.PI/180)*Math.cos(p.lat*Math.PI/180)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(a))}
 const fmtD=d=>d==null?'距離無法確定':d<1?Math.round(d*1000)+'m':d.toFixed(1)+'km';
+
+// 快標自動推導＋手動快標並存（保守，寧可少不要亂標；推導不寫入 localStorage）：
+// rainy 室內雨備：indoor 自動算；culture 且名稱/附註含博物館/美術館/圖書館/展覽館也算。
+// toddler 1歲可玩：indoor 且名稱/附註含親子館/幼兒/寶寶/幼幼/親子；或附註含幼兒/寶寶/幼幼（supply 不推導）。
+// parking 好停車：附註有「是否好停車：X」只判 X（否定詞不算、正向詞才算）；
+//   無結構欄位時附註含停車方便/免費停車/有停車場/附停車場/附設停車/專屬停車/停車選擇多/
+//   很多停車場/好停車/停車位多/停車空間大 且無否定詞（停車方便/免費停車除外）才算。
+const QTAGS=[['toddler','1歲可玩'],['rainy','室內雨備'],['parking','好停車']];
+const PARK_NEG=/不好停車|停車不易|停車困難|停車不便|無停車|沒有停車|只能停|不太好找車位|停車位少|車位難找/;
+function autoTag(p,t){const name=p.name||'',note=p.note||'',txt=name+' '+note;
+ if(t==='rainy')return p.category==='indoor'||(p.category==='culture'&&/博物館|美術館|圖書館|展覽館/.test(txt));
+ if(t==='toddler'){if(p.category==='supply')return false;
+  return (p.category==='indoor'&&/親子館|幼兒|寶寶|幼幼|親子/.test(txt))||/幼兒|寶寶|幼幼/.test(note)}
+ if(t==='parking'){const m=note.match(/是否好停車：([^\n。；;]*)/);
+  if(m)return !PARK_NEG.test(m[1])&&/很多|方便|有|免費|專屬|附|好停|大|多/.test(m[1]);
+  if(PARK_NEG.test(note)&&!/停車方便|免費停車/.test(note))return false;
+  return /停車方便|免費停車|有停車場|附停車場|附設停車|專屬停車|停車選擇多|很多停車場|好停車|停車位多|停車空間大/.test(note)}
+ return false}
+const hasTag=(p,t)=>autoTag(p,t)||(st(p.id).tags||[]).includes(t);
 function pool(){let r=PLACES.filter(p=>{
  if(area==='north_metro'&&!METRO.includes(p.city))return false;
  if(area==='taiwan'&&p.region==='overseas')return false;
@@ -94,6 +114,7 @@ function pool(){let r=PLACES.filter(p=>{
  if(cat!=='all'&&p.category!==cat)return false;
  if(!showSupply&&cat==='all'&&p.category==='supply')return false;
  if(favOnly&&!st(p.id).fav)return false;
+ if(qtag&&!hasTag(p,qtag))return false;
  if(query&&!((p.name||'')+(p.address||'')+(p.note||'')).toLowerCase().includes(query))return false;
  return true});
  r.sort((a,b)=>(dist(a)??1e9)-(dist(b)??1e9));return r}
@@ -101,14 +122,15 @@ function render(){
  document.querySelectorAll('#areas button').forEach(b=>b.classList.toggle('on',b.dataset.a===area));
  document.getElementById('supply').classList.toggle('on',showSupply);
  document.getElementById('favOnly').classList.toggle('on',favOnly);
+ document.querySelectorAll('#qtags button').forEach(b=>b.classList.toggle('on',b.dataset.t===qtag));
  const r=pool(),hidden=(!showSupply&&cat==='all')?PLACES.filter(p=>p.category==='supply'&&(area!=='north_metro'||METRO.includes(p.city))&&(area!=='taiwan'||p.region!=='overseas')&&(area!=='overseas'||p.region==='overseas')).length:0;
  document.getElementById('meta').textContent=r.length+' 筆・'+base.label+'近到遠'+(hidden?'・生活補給預設隱藏（'+hidden+' 筆）':'');
  document.getElementById('list').innerHTML=r.slice(0,300).map(p=>{const s=st(p.id),c=CATS[p.category]||CATS.unknown;
-  return '<article class="card"><div class="body" onclick="openD(\''+p.id+'\')"><div class="name">'+esc(p.name)+'</div><div class="sub"><span class="tag" style="color:'+c[1]+';border-color:'+c[1]+'">'+c[0]+'</span>'+esc(p.city||'縣市無法確定')+'・'+fmtD(dist(p))+(p.rating?'・★'+p.rating:'')+(s.visited?'・已去過':'')+'</div></div><div class="icons"><button class="'+(s.fav?'fav':'')+'" aria-label="收藏" onclick="tog(\''+p.id+'\',\'fav\')">'+(s.fav?'★':'☆')+'</button><button class="'+(s.visited?'vis':'')+'" aria-label="已去過" onclick="tog(\''+p.id+'\',\'visited\')">'+(s.visited?'✓':'○')+'</button></div></article>'}).join('')+(r.length>300?'<div class="meta">只顯示前 300 筆，請用搜尋或篩選縮小範圍</div>':'')||'<div class="meta">沒有符合的地點</div>'}
+  return '<article class="card"><div class="body" onclick="openD(\''+p.id+'\')"><div class="name">'+esc(p.name)+'</div><div class="sub"><span class="tag" style="color:'+c[1]+';border-color:'+c[1]+'">'+c[0]+'</span>'+esc(p.city||'縣市無法確定')+'・'+fmtD(dist(p))+(p.rating?'・★'+p.rating:'')+(s.visited?'・已去過':'')+'</div></div><div class="icons"><button class="'+(s.fav?'fav':'')+'" aria-label="收藏" onclick="tog(\''+p.id+'\',\'fav\')">'+(s.fav?'★':'☆')+'</button><button class="'+(s.visited?'vis':'')+'" aria-label="已去過" onclick="tog(\''+p.id+'\',\'visited\')">'+(s.visited?'✓':'○')+'</button></div></article>'}).join('')+(r.length>300?'<div class="meta">只顯示前 300 筆，請用搜尋或篩選縮小範圍</div>':'')||'<div class="meta">'+(qtag?'這個快標目前沒有符合的地點，可在地點詳情手動標記':'沒有符合的地點')+'</div>'}
 function tog(id,k){const s=st(id);s[k]=!s[k];save();render()}
 function openD(id){const p=PLACES.find(x=>x.id===id),s=st(id),c=CATS[p.category]||CATS.unknown;
  const tags=[['toddler','1歲可玩'],['rainy','室內雨備'],['parking','好停車']];
- document.getElementById('drawer').innerHTML='<button class="close" onclick="closeD()">✕</button><h2>'+esc(p.name)+'</h2><div class="sub"><span class="tag" style="color:'+c[1]+';border-color:'+c[1]+'">'+c[0]+'</span>'+esc(p.city||'縣市無法確定')+'・'+fmtD(dist(p))+(p.rating?'・★'+p.rating+(p.review_count?'（'+p.review_count+' 則評論）':''):'・星等無法確定')+'</div><p>'+esc(p.address||'地址無法確定')+'</p>'+(p.note?'<div class="note">'+esc(p.note)+'</div>':'<div class="note">原附註無法取得</div>')+'<div class="row">'+tags.map(t=>'<button class="'+((s.tags||[]).includes(t[0])?'on':'')+'" onclick="tag(\''+id+'\',\''+t[0]+'\')">'+t[1]+'</button>').join('')+'</div><p><label>本地筆記<textarea id="ln" placeholder="寫給自己的筆記">'+esc(s.note||'')+'</textarea></label></p><div class="row"><button class="primary" onclick="saveNote(\''+id+'\')">儲存筆記</button>'+(p.place_url?'<a href="'+esc(p.place_url)+'" target="_blank" rel="noopener"><button>Google Maps 開啟</button></a>':'<a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' '+(p.address||''))+'" target="_blank" rel="noopener"><button>Google Maps 開啟</button></a>')+'</div>';
+ document.getElementById('drawer').innerHTML='<button class="close" onclick="closeD()">✕</button><h2>'+esc(p.name)+'</h2><div class="sub"><span class="tag" style="color:'+c[1]+';border-color:'+c[1]+'">'+c[0]+'</span>'+esc(p.city||'縣市無法確定')+'・'+fmtD(dist(p))+(p.rating?'・★'+p.rating+(p.review_count?'（'+p.review_count+' 則評論）':''):'・星等無法確定')+'</div><p>'+esc(p.address||'地址無法確定')+'</p>'+(p.note?'<div class="note">'+esc(p.note)+'</div>':'<div class="note">原附註無法取得</div>')+'<div class="row">'+tags.map(t=>{const man=(s.tags||[]).includes(t[0]),auto=autoTag(p,t[0]);return '<button class="'+((man||auto)?'on':'')+'" onclick="tag(\''+id+'\',\''+t[0]+'\')">'+t[1]+(auto&&!man?'（自動）':'')+'</button>'}).join('')+'</div><p><label>本地筆記<textarea id="ln" placeholder="寫給自己的筆記">'+esc(s.note||'')+'</textarea></label></p><div class="row"><button class="primary" onclick="saveNote(\''+id+'\')">儲存筆記</button>'+(p.place_url?'<a href="'+esc(p.place_url)+'" target="_blank" rel="noopener"><button>Google Maps 開啟</button></a>':'<a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' '+(p.address||''))+'" target="_blank" rel="noopener"><button>Google Maps 開啟</button></a>')+'</div>';
  document.getElementById('drawer').classList.add('open');document.getElementById('scrim').classList.add('open')}
 function closeD(){document.getElementById('drawer').classList.remove('open');document.getElementById('scrim').classList.remove('open')}
 function tag(id,t){const s=st(id);s.tags=s.tags||[];const i=s.tags.indexOf(t);i<0?s.tags.push(t):s.tags.splice(i,1);save();openD(id)}
@@ -116,6 +138,8 @@ function saveNote(id){st(id).note=document.getElementById('ln').value;save();ale
 document.getElementById('scrim').onclick=closeD;
 document.getElementById('areas').innerHTML=AREAS.map(a=>'<button data-a="'+a[0]+'">'+a[1]+'</button>').join('');
 document.querySelectorAll('#areas button').forEach(b=>b.onclick=()=>{area=b.dataset.a;if(area==='nearby')locate();render()});
+document.getElementById('qtags').innerHTML=QTAGS.map(t=>'<button data-t="'+t[0]+'">'+t[1]+'</button>').join('');
+document.querySelectorAll('#qtags button').forEach(b=>b.onclick=()=>{qtag=qtag===b.dataset.t?'':b.dataset.t;render()});
 document.getElementById('cat').innerHTML='<option value="all">全部分類</option>'+Object.entries(CATS).map(([k,v])=>'<option value="'+k+'">'+v[0]+'</option>').join('');
 document.getElementById('cat').onchange=e=>{cat=e.target.value;render()};
 document.getElementById('q').oninput=e=>{query=e.target.value.trim().toLowerCase();render()};
