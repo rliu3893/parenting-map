@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>親子地圖</title>
-<meta name="theme-color" content="#FBF3E4">
+<meta name="theme-color" content="#F6F2E9">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -11,77 +11,64 @@
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#FBF3E4;color:#3E3428;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background-image:radial-gradient(#e8d9bd 1px,transparent 1px);background-size:22px 22px}
-header{position:sticky;top:0;background:#FBF3E4f2;backdrop-filter:blur(4px);padding:14px 16px 10px;border-bottom:2px solid #3E3428;z-index:5}
-h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:24px;margin:0 0 10px;letter-spacing:.06em}
+*{box-sizing:border-box}body{margin:0;background:#F6F2E9;color:#2C2621;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+header{position:sticky;top:0;background:#F6F2E9f5;backdrop-filter:blur(6px);padding:10px 16px 10px;border-bottom:1px solid rgba(60,50,40,0.08);z-index:5}
+.inforow{display:flex;align-items:baseline;gap:8px;margin:0 2px 9px;font-size:13px;color:#6B6258}.inforow .ttl{font-family:"Noto Serif TC","Songti TC",serif;font-size:15px;font-weight:700;color:#2C2621;letter-spacing:.04em}.inforow .cnt{margin-left:auto;background:#FFFDF9;border:1px solid rgba(60,50,40,0.08);border-radius:999px;padding:2px 10px;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
 h1 .appicon{width:40px;height:40px;vertical-align:-9px;margin-right:8px;border-radius:10px}
 h1 .stamp{display:inline-block;background:#C96F4A;color:#FFF7EA;font-size:12px;padding:2px 7px;border-radius:4px 8px 5px 9px;vertical-align:middle;margin-left:8px;transform:rotate(-3deg)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-input[type=search]{flex:1;min-width:140px;padding:10px 12px;border:2px solid #3E3428;border-radius:14px 18px 12px 20px;background:#FFFDF6;font-size:16px;color:#3E3428}
-button{font:inherit;cursor:pointer;border:2px solid #3E3428;background:#FFFDF6;color:#3E3428;padding:8px 13px;border-radius:12px 16px 11px 17px;box-shadow:2px 2px 0 #3E342833}
-button.on{background:#7A8B5A;color:#FFF7EA}
-button.primary{background:#C96F4A;color:#FFF7EA;font-weight:700}
-main{padding:12px 14px 90px;max-width:760px;margin:0 auto}
-.meta{font-size:13px;color:#7A6A55;margin:6px 2px 10px}
-.card{background:#FFFDF6;border:2px solid #3E3428;border-radius:16px 20px 14px 22px;box-shadow:3px 3px 0 #3E342822;padding:12px 14px;margin:0 0 11px;display:flex;gap:10px}
+input[type=search]{flex:1;min-width:140px;padding:10px 14px;border:1px solid rgba(60,50,40,0.12);border-radius:999px;background:#FFFDF9;font-size:16px;color:#2C2621;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+button{font:inherit;cursor:pointer;border:1px solid rgba(60,50,40,0.12);background:#FFFDF9;color:#2C2621;padding:7px 13px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+button.on{background:#7A8B5A;border-color:#7A8B5A;color:#FFF7EA}
+button.primary{background:#FFFDF9;color:#C0562F;border:1px solid #C96F4A66;font-weight:700;flex:none;padding:7px 14px}
+main{padding:12px 14px calc(120px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
+.meta{font-size:13px;color:#6B6258;margin:6px 2px 10px}
+.card{background:#FFFDF9;border:1px solid rgba(60,50,40,0.08);border-radius:18px;box-shadow:0 2px 8px rgba(0,0,0,0.04);padding:12px 14px;margin:0 0 10px;display:flex;gap:10px}
 .card .body{flex:1;min-width:0}.name{font-weight:700;font-size:16px;line-height:1.35;word-break:break-word}
-.sub{font-size:13px;color:#7A6A55;margin-top:4px;line-height:1.5}
-.tag{display:inline-block;font-size:11px;padding:1px 7px;border:1.5px solid;border-radius:8px 11px 7px 12px;margin-right:5px}
-.icons{display:flex;flex-direction:column;gap:6px}.icons button{padding:5px 8px;font-size:17px;line-height:1;box-shadow:none}
+.sub{font-size:13px;color:#6B6258;margin-top:4px;line-height:1.5}.sub .strong{color:#2C2621;font-weight:700}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid;border-radius:999px;margin-right:5px;background:#FFFDF9}
+.icons{display:flex;flex-direction:column;gap:6px}.icons button{padding:5px 8px;font-size:17px;line-height:1;box-shadow:none;border:none;background:none}.icons button.vis-off{color:#C9BBA6}
 .icons button.fav{color:#C96F4A}.icons button.vis{color:#7A8B5A}
-#drawer{position:fixed;inset:auto 0 0 0;max-height:86vh;overflow:auto;background:#FFFDF6;border-top:3px solid #3E3428;border-radius:22px 26px 0 0;padding:18px 18px 34px;z-index:9;display:none;box-shadow:0 -6px 24px #3E342833}
+#drawer{position:fixed;inset:auto 0 0 0;max-height:86vh;overflow:auto;background:#FFFDF9;border-top:1px solid rgba(60,50,40,0.08);border-radius:22px 22px 0 0;padding:18px 18px calc(34px + env(safe-area-inset-bottom));z-index:9;display:none;box-shadow:0 -6px 24px rgba(60,50,40,0.12)}
 #drawer.open{display:block}#scrim{position:fixed;inset:0;background:#3E342855;z-index:8;display:none}#scrim.open{display:block}
 #drawer h2{font-family:"Noto Serif TC","Songti TC",serif;margin:0 36px 8px 0;font-size:21px}
-.note{white-space:pre-wrap;line-height:1.65;background:#FBF3E4;border:1.5px dashed #B09A72;border-radius:12px 16px 11px 17px;padding:11px 13px;margin:10px 0;word-break:break-word}
-textarea{width:100%;min-height:64px;border:2px solid #3E3428;border-radius:12px 16px 11px 17px;padding:9px;background:#FFFDF6;font:inherit}
+.note{white-space:pre-wrap;line-height:1.65;background:#F6F2E9;border:1px dashed rgba(60,50,40,0.18);border-radius:14px;padding:11px 13px;margin:10px 0;word-break:break-word}
+textarea{width:100%;min-height:64px;border:1px solid rgba(60,50,40,0.12);border-radius:14px;padding:9px;background:#FFFDF9;font:inherit;color:#2C2621}
 a{color:#46617E}.close{position:absolute;right:14px;top:12px}
-footer{font-size:12px;color:#7A6A55;line-height:1.7;padding:16px 4px}
-select{font:inherit;padding:8px;border:2px solid #3E3428;border-radius:12px 16px 11px 17px;background:#FFFDF6;color:#3E3428}
-#events{position:relative;background:#FFF8EA;border:2px solid #3E3428;border-radius:18px 22px 16px 24px;box-shadow:3px 3px 0 #3E342822;padding:17px 14px 7px;margin:6px 0 14px}
+footer{font-size:12px;color:#6B6258;line-height:1.7;padding:16px 4px}
+select{font:inherit;padding:7px 10px;border:1px solid rgba(60,50,40,0.12);border-radius:999px;background:#FFFDF9;color:#2C2621;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+#events{position:relative;background:#FFFDF9;border:1px solid rgba(60,50,40,0.08);border-radius:18px;box-shadow:0 2px 8px rgba(0,0,0,0.04);padding:17px 14px 7px;margin:6px 0 14px}
 #events[hidden]{display:none}
 #events::before{content:"";position:absolute;top:-11px;left:50%;width:118px;height:22px;transform:translateX(-50%) rotate(-2deg);background:repeating-linear-gradient(45deg,#E9B44C99 0 8px,#F3D08A99 8px 16px);border-left:2px dashed #FFF8EA;border-right:2px dashed #FFF8EA}
 #events summary{cursor:pointer;list-style:none;font-family:"Noto Serif TC","Songti TC",serif;font-size:18px;font-weight:700;letter-spacing:.05em;display:flex;align-items:center;gap:8px}
 #events summary::-webkit-details-marker{display:none}
-#events summary::after{content:"▾";font-size:14px;color:#7A6A55}
+#events summary::after{content:"▾";font-size:14px;color:#6B6258}
 #events:not([open]) summary::after{content:"▸"}
 .ev-stamp{display:inline-block;background:#C96F4A;color:#FFF7EA;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px 8px 5px 9px;transform:rotate(-3deg);letter-spacing:.1em}
-.ev-count{margin-left:auto;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:12px;font-weight:400;color:#7A6A55;letter-spacing:0}
-.ev-row{border-bottom:1.5px dashed #B09A72}
+.ev-count{margin-left:auto;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:12px;font-weight:400;color:#6B6258;letter-spacing:0}
+.ev-row{border-bottom:1px dashed rgba(60,50,40,0.14)}
 .ev-row:last-child{border-bottom:none}
-.ev-head{display:flex;align-items:center;gap:8px;width:100%;min-height:56px;padding:7px 2px;background:none;border:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
-.ev-date{flex:none;font-size:12px;font-weight:700;color:#46617E;background:#46617E14;border:1.5px solid #46617E55;border-radius:8px 11px 7px 12px;padding:2px 7px;white-space:nowrap}
-.ev-main{flex:1;min-width:0}
-.ev-name{display:block;font-weight:700;font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ev-place{display:block;font-size:12px;color:#7A6A55;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ev-fee{flex:none;display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border:1.5px solid;border-radius:8px 11px 7px 12px;transform:rotate(-2deg)}
-.ev-fee.free{color:#5F7350;border-color:#7A8B5A;background:#7A8B5A1A}
-.ev-fee.ticket{color:#B0532F;border-color:#C96F4A;background:#C96F4A14}
-.ev-fee.book{color:#46617E;border-color:#46617E;background:#46617E14}
-.ev-chev{flex:none;color:#7A6A55;font-size:13px}
+.ev-head{display:flex;flex-direction:column;align-items:stretch;gap:3px;width:100%;padding:9px 2px;background:none;border:none;box-shadow:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.ev-top{display:flex;align-items:center;gap:8px}.ev-top .ev-fee{margin-left:auto}
+.ev-date{flex:none;font-size:12px;font-weight:700;color:#46617E;background:#46617E14;border:1px solid #46617E33;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.ev-main{display:block;min-width:0}
+.ev-name{display:-webkit-box;font-weight:700;font-size:15px;line-height:1.35;color:#2C2621;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev-place{display:block;font-size:12px;color:#6B6258;line-height:1.4;margin-top:1px}
+.ev-fee{flex:none;display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border:1px solid;border-radius:999px}
+.ev-fee.free{color:#3E5A34;border-color:#7A8B5A55;background:#DCE8D2}
+.ev-fee.ticket{color:#8A4B12;border-color:#D9A44166;background:#F7E3BC}
+.ev-fee.book{color:#3D546E;border-color:#46617E44;background:#D9E2EC}
+.ev-chev{flex:none;color:#6B6258;font-size:13px}
 .ev-detail{padding:2px 4px 12px 4px;font-size:14px;line-height:1.55}
 .ev-detail[hidden]{display:none}
 .ev-hl{margin:2px 0 6px}
-.ev-link{display:inline-block;font-size:13px;font-weight:700;text-decoration:none;border:2px solid #46617E;border-radius:10px 14px 9px 15px;padding:5px 12px;color:#46617E;background:#FFFDF6}
+.ev-link{display:inline-block;font-size:13px;font-weight:700;text-decoration:none;border:1px solid #46617E66;border-radius:999px;padding:5px 12px;color:#46617E;background:#FFFDF9}
 </style></head><body>
-<header><h1><svg class="appicon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#FBF3E4"/>
-<path d="M42 58 Q256 34 470 56 Q486 256 468 456 Q256 480 44 458 Q28 256 42 58 Z" fill="none" stroke="#4A3525" stroke-width="10" stroke-linejoin="round" opacity=".88"/>
-<circle cx="392" cy="118" r="42" fill="#E9B44C" stroke="#4A3525" stroke-width="9"/>
-<path d="M392 52v-18M448 74l14-14M458 118h20M336 74l-14-14" stroke="#4A3525" stroke-width="9" stroke-linecap="round"/>
-<path d="M44 404 Q150 330 252 392 Q356 452 468 382 L468 456 Q256 480 44 458 Z" fill="#7A8B5A"/>
-<path d="M44 404 Q150 330 252 392 Q356 452 468 382" fill="none" stroke="#4A3525" stroke-width="10" stroke-linecap="round"/>
-<path d="M96 430 Q170 386 238 414" fill="none" stroke="#FBF3E4" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 22"/>
-<path d="M256 92 C176 92 122 150 122 224 C122 322 256 430 256 430 C256 430 390 322 390 224 C390 150 336 92 256 92 Z" fill="#C96F4A" stroke="#4A3525" stroke-width="12" stroke-linejoin="round"/>
-<circle cx="256" cy="222" r="76" fill="#FFF8EA" stroke="#4A3525" stroke-width="10"/>
-<path d="M256 268 V216" stroke="#5F7350" stroke-width="12" stroke-linecap="round"/>
-<path d="M256 224 C226 224 204 204 200 172 C232 176 252 194 256 224 Z" fill="#7A8B5A" stroke="#4A3525" stroke-width="8" stroke-linejoin="round"/>
-<path d="M256 210 C256 180 274 158 304 150 C306 184 288 206 256 210 Z" fill="#93A86B" stroke="#4A3525" stroke-width="8" stroke-linejoin="round"/>
-</svg>親子地圖<span class="stamp">探險</span></h1>
+<header><div class="inforow"><span class="ttl">親子地點手帳</span><span class="cnt">共 645 個地點</span></div>
 <div class="row"><input type="search" id="q" placeholder="搜尋名稱、地址、附註">
 <button class="primary" id="dice">今天去哪</button></div>
 <div class="row" id="areas" style="margin-top:9px"></div>
 <div class="row" style="margin-top:9px"><select id="cat"></select>
-<button id="supply">生活補給</button><button id="favOnly">只看收藏</button></div>
+<button id="supply" aria-pressed="false">隱藏生活補給</button><button id="favOnly">只看收藏</button></div>
 <div class="row" id="qtags" style="margin-top:9px"></div></header>
 <main><details id="events" open hidden><summary>今日限定親子活動<span class="ev-stamp">限定</span><span class="ev-count" id="evCount"></span></summary><div id="evList"></div></details>
 <div class="meta" id="meta"></div><div id="list"></div>
@@ -125,10 +112,18 @@ function render(){
  document.getElementById('supply').classList.toggle('on',showSupply);
  document.getElementById('favOnly').classList.toggle('on',favOnly);
  document.querySelectorAll('#qtags button').forEach(b=>b.classList.toggle('on',b.dataset.t===qtag));
- const r=pool(),hidden=(!showSupply&&cat==='all')?PLACES.filter(p=>p.category==='supply'&&(area!=='north_metro'||METRO.includes(p.city))&&(area!=='taiwan'||p.region!=='overseas')&&(area!=='overseas'||p.region==='overseas')).length:0;
- document.getElementById('meta').textContent=r.length+' 筆・'+base.label+'近到遠'+(hidden?'・生活補給預設隱藏（'+hidden+' 筆）':'');
+ const r=pool();
+ const supplyN=PLACES.filter(p=>p.category==='supply'&&(area!=='north_metro'||METRO.includes(p.city))&&(area!=='taiwan'||p.region!=='overseas')&&(area!=='overseas'||p.region==='overseas')).length;
+ const supBtn=document.getElementById('supply');
+ supBtn.textContent=(showSupply?'顯示生活補給':'隱藏生活補給')+' ('+supplyN+')';
+ supBtn.setAttribute('aria-pressed',String(showSupply));
+ document.getElementById('meta').textContent=r.length+' 筆・'+base.label+'近到遠';
  document.getElementById('list').innerHTML=r.slice(0,300).map(p=>{const s=st(p.id),c=CATS[p.category]||CATS.unknown;
-  return '<article class="card"><div class="body" onclick="openD(\''+p.id+'\')"><div class="name">'+esc(p.name)+'</div><div class="sub"><span class="tag" style="color:'+c[1]+';border-color:'+c[1]+'">'+c[0]+'</span>'+esc(p.city||'縣市無法確定')+'・'+fmtD(dist(p))+(p.rating?'・★'+p.rating:'')+(s.visited?'・已去過':'')+'</div></div><div class="icons"><button class="'+(s.fav?'fav':'')+'" aria-label="收藏" onclick="tog(\''+p.id+'\',\'fav\')">'+(s.fav?'★':'☆')+'</button><button class="'+(s.visited?'vis':'')+'" aria-label="已去過" onclick="tog(\''+p.id+'\',\'visited\')">'+(s.visited?'✓':'○')+'</button></div></article>'}).join('')+(r.length>300?'<div class="meta">只顯示前 300 筆，請用搜尋或篩選縮小範圍</div>':'')||'<div class="meta">'+(qtag?'這個快標目前沒有符合的地點':'沒有符合的地點')+'</div>'}
+  const parts=[esc(p.city||'縣市無法確定'),'<span class="strong">'+fmtD(dist(p))+'</span>'];
+  if(p.rating)parts.push('<span class="strong">★'+p.rating+'</span>');
+  QTAGS.forEach(t=>{if(hasTag(p,t[0]))parts.push(t[1])});
+  if(s.visited)parts.push('已去過');
+  return '<article class="card"><div class="body" onclick="openD(\''+p.id+'\')"><div class="name">'+esc(p.name)+'</div><div class="sub"><span class="tag" style="color:'+c[1]+';border-color:'+c[1]+'55">'+c[0]+'</span>'+parts.join('・')+'</div></div><div class="icons"><button class="'+(s.fav?'fav':'')+'" aria-label="'+(s.fav?'取消收藏':'收藏')+'" aria-pressed="'+!!s.fav+'" title="收藏" onclick="tog(\''+p.id+'\',\'fav\')">'+(s.fav?'★':'☆')+'</button><button class="'+(s.visited?'vis':'vis-off')+'" aria-label="'+(s.visited?'取消已去過':'標記已去過')+'" aria-pressed="'+!!s.visited+'" title="已去過" onclick="tog(\''+p.id+'\',\'visited\')">'+(s.visited?'✓':'✓')+'</button></div></article>'}).join('')+(r.length>300?'<div class="meta">只顯示前 300 筆，請用搜尋或篩選縮小範圍</div>':'')||'<div class="meta">'+(qtag?'這個快標目前沒有符合的地點':'沒有符合的地點')+'</div>'}
 function tog(id,k){const s=st(id);s[k]=!s[k];save();render()}
 function openD(id){const p=PLACES.find(x=>x.id===id),s=st(id),c=CATS[p.category]||CATS.unknown;
  const tags=QTAGS;
@@ -178,11 +173,11 @@ function renderEvents(list,today){
   const url=ev.url||ev.source_url||'';
   const r=eventRange(ev),todayTag=r&&r.s<=today&&today<=r.e?'<span class="ev-stamp">今日</span>':'';
   return '<div class="ev-row"><button class="ev-head" type="button" aria-expanded="false">'
-   +'<span class="ev-date">'+esc(eventDateLabel(ev))+'</span>'
-   +'<span class="ev-main"><span class="ev-name">'+esc(name)+' '+todayTag+'</span>'
-   +(place?'<span class="ev-place">'+esc(place)+'</span>':'')+'</span>'
+   +'<span class="ev-top"><span class="ev-date">'+esc(eventDateLabel(ev))+'</span>'+todayTag
    +(fee?'<span class="ev-fee '+feeClass(fee)+'">'+esc(fee)+'</span>':'')
-   +'<span class="ev-chev">▸</span></button>'
+   +'<span class="ev-chev">▸</span></span>'
+   +'<span class="ev-main"><span class="ev-name">'+esc(name)+'</span>'
+   +(place?'<span class="ev-place">'+esc(place)+'</span>':'')+'</span></button>'
    +'<div class="ev-detail" hidden>'
    +(hl?'<div class="ev-hl">✿ '+esc(hl)+'</div>':'')
    +(place?'<div class="ev-hl">地點：'+esc(place)+'</div>':'')
