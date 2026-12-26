@@ -36,6 +36,25 @@ textarea{width:100%;min-height:64px;border:2px solid #3E3428;border-radius:12px 
 a{color:#46617E}.close{position:absolute;right:14px;top:12px}
 footer{font-size:12px;color:#7A6A55;line-height:1.7;padding:16px 4px}
 select{font:inherit;padding:8px;border:2px solid #3E3428;border-radius:12px 16px 11px 17px;background:#FFFDF6;color:#3E3428}
+#events{position:relative;background:#FFF8EA;border:2px solid #3E3428;border-radius:18px 22px 16px 24px;box-shadow:3px 3px 0 #3E342822;padding:17px 14px 7px;margin:6px 0 14px}
+#events[hidden]{display:none}
+#events::before{content:"";position:absolute;top:-11px;left:50%;width:118px;height:22px;transform:translateX(-50%) rotate(-2deg);background:repeating-linear-gradient(45deg,#E9B44C99 0 8px,#F3D08A99 8px 16px);border-left:2px dashed #FFF8EA;border-right:2px dashed #FFF8EA}
+#events summary{cursor:pointer;list-style:none;font-family:"Noto Serif TC","Songti TC",serif;font-size:18px;font-weight:700;letter-spacing:.05em;display:flex;align-items:center;gap:8px}
+#events summary::-webkit-details-marker{display:none}
+#events summary::after{content:"▾";font-size:14px;color:#7A6A55}
+#events:not([open]) summary::after{content:"▸"}
+.ev-stamp{display:inline-block;background:#C96F4A;color:#FFF7EA;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px 8px 5px 9px;transform:rotate(-3deg);letter-spacing:.1em}
+.ev-count{margin-left:auto;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:12px;font-weight:400;color:#7A6A55;letter-spacing:0}
+.ev-card{background:#FFFDF6;border:1.5px dashed #B09A72;border-radius:14px 18px 13px 19px;padding:11px 12px;margin:11px 0}
+.ev-name{font-weight:700;font-size:16px;line-height:1.35;word-break:break-word}
+.ev-meta{font-size:13px;color:#7A6A55;margin-top:5px;line-height:1.6;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.ev-date{font-weight:700;color:#3E3428}
+.ev-fee{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border:1.5px solid;border-radius:8px 11px 7px 12px;transform:rotate(-2deg)}
+.ev-fee.free{color:#5F7350;border-color:#7A8B5A;background:#7A8B5A1A}
+.ev-fee.ticket{color:#B0532F;border-color:#C96F4A;background:#C96F4A14}
+.ev-fee.book{color:#46617E;border-color:#46617E;background:#46617E14}
+.ev-hl{font-size:14px;line-height:1.55;margin-top:6px}
+.ev-link{display:inline-block;margin-top:7px;font-size:13px;font-weight:700;text-decoration:none;border-bottom:2px dotted #46617E}
 </style></head><body>
 <header><h1>親子地圖<span class="stamp">探險</span></h1>
 <div class="row"><input type="search" id="q" placeholder="搜尋名稱、地址、附註">
@@ -43,7 +62,8 @@ select{font:inherit;padding:8px;border:2px solid #3E3428;border-radius:12px 16px
 <div class="row" id="areas" style="margin-top:9px"></div>
 <div class="row" style="margin-top:9px"><select id="cat"></select>
 <button id="supply">生活補給</button><button id="favOnly">只看收藏</button></div></header>
-<main><div class="meta" id="meta"></div><div id="list"></div>
+<main><details id="events" open hidden><summary>今日限定親子活動<span class="ev-stamp">限定</span><span class="ev-count" id="evCount"></span></summary><div id="evList"></div></details>
+<div class="meta" id="meta"></div><div id="list"></div>
 <footer>來源：Google Maps 珍藏清單「快樂育兒探險隊」（1G痛痛快樂每一天）＋ Threads 親子推薦海巡新增，僅供個人使用。<br>
 共 645 個地點・資料更新 2026-12-26<br><br>
 <button id="exp">匯出收藏狀態</button> <button id="imp">匯入收藏狀態</button>
@@ -100,5 +120,50 @@ document.getElementById('exp').onclick=()=>{const a=document.createElement('a');
 document.getElementById('imp').onclick=()=>document.getElementById('impFile').click();
 document.getElementById('impFile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{state=JSON.parse(t);save();render();alert('匯入完成')}catch(_){alert('檔案格式不正確')}})};
 function locate(){if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>{base={lat:p.coords.latitude,lng:p.coords.longitude,label:'距目前位置'};render()},()=>{}, {timeout:5000})}
-locate();render();
+// EVENTS_START 今日限定親子活動：資料來自同目錄 events.json（{"events":[...]}），
+// 每筆欄位 name / start_date / end_date（YYYY-MM-DD）/ city / location / highlight / fee（免費・需購票・需預約）/ url。
+// 沒活動、過期、太遠或 fetch 失敗時整個區塊隱藏。
+function taipeiToday(){try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}}
+function addDaysStr(ds,n){const d=new Date(ds+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+const isDateStr=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
+function eventRange(ev){const s=isDateStr(ev.start_date)?ev.start_date:(isDateStr(ev.end_date)?ev.end_date:null);
+ const e=isDateStr(ev.end_date)?ev.end_date:s;return s?{s,e:e<s?s:e}:null}
+function visibleEvents(list,today){const limit=addDaysStr(today,7);
+ return (Array.isArray(list)?list:[]).filter(ev=>{const r=eventRange(ev||{});
+  return r&&r.e>=today&&r.s<=limit})
+  .sort((a,b)=>{const ra=eventRange(a),rb=eventRange(b);
+   return ra.s<rb.s?-1:ra.s>rb.s?1:(ra.e<rb.e?-1:ra.e>rb.e?1:0)})}
+const fmtEvDate=ds=>{const p=ds.split('-');return (+p[1])+'/'+(+p[2])};
+function eventDateLabel(ev){const r=eventRange(ev);if(!r)return '';
+ return r.s===r.e?fmtEvDate(r.s):fmtEvDate(r.s)+'–'+fmtEvDate(r.e)}
+function feeClass(fee){fee=String(fee||'');return fee.includes('免費')?'free':fee.includes('預約')?'book':(fee.includes('購票')||fee.includes('付費'))?'ticket':''}
+function renderEvents(list,today){
+ document.getElementById('evCount').textContent=list.length+' 場・未來 7 天';
+ document.getElementById('evList').innerHTML=list.map(ev=>{
+  const name=ev.name||ev.title||'未命名活動';
+  const city=ev.city||'',loc=ev.location||ev.venue||'';
+  const place=[city,loc&&city&&loc.startsWith(city)?loc.slice(city.length):loc].filter(Boolean).join('・');
+  const fee=ev.fee||ev.cost||'',hl=ev.highlight||ev.toddler_highlight||'';
+  const url=ev.url||ev.source_url||'';
+  const r=eventRange(ev),todayTag=r&&r.s<=today&&today<=r.e?'<span class="ev-stamp">今日</span>':'';
+  return '<article class="ev-card"><div class="ev-name">'+esc(name)+' '+todayTag+'</div>'
+   +'<div class="ev-meta"><span class="ev-date">'+esc(eventDateLabel(ev))+'</span>'
+   +(place?'<span>'+esc(place)+'</span>':'')
+   +(fee?'<span class="ev-fee '+feeClass(fee)+'">'+esc(fee)+'</span>':'')+'</div>'
+   +(hl?'<div class="ev-hl">✿ '+esc(hl)+'</div>':'')
+   +(/^https?:\/\//.test(url)?'<a class="ev-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">官方來源 ↗</a>':'')
+   +'</article>'}).join('')}
+async function loadEvents(){
+ const box=document.getElementById('events');
+ try{
+  const res=await fetch('events.json',{cache:'no-cache'});
+  if(!res.ok)throw new Error(res.status);
+  const data=await res.json();
+  const today=taipeiToday();
+  const list=visibleEvents(Array.isArray(data)?data:data.events,today);
+  if(!list.length){box.hidden=true;return}
+  renderEvents(list,today);box.hidden=false;
+ }catch(e){box.hidden=true}}
+// EVENTS_END
+locate();render();loadEvents();
 </script><script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script></body></html>
