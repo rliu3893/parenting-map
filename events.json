@@ -1,9 +1,9 @@
 {
  "events": [
   {
-   "id": "evt-20261226-01",
+   "id": "evt-20261227-01",
    "title": "LOOK! KEELUNG｜奇幻基隆・精彩不打羊",
-   "start_date": "2026-12-26",
+   "start_date": "2026-12-27",
    "end_date": "2026-12-27",
    "city": "基隆市",
    "venue": "海洋廣場、富狗橋至銀蛇橋沿線田寮河兩岸",
@@ -14,9 +14,9 @@
    "sort_order": 1
   },
   {
-   "id": "evt-20261226-02",
+   "id": "evt-20261227-02",
    "title": "流動的港口，世界的基隆《瓶中船》",
-   "start_date": "2026-12-26",
+   "start_date": "2026-12-27",
    "end_date": "2026-12-27",
    "city": "基隆市",
    "venue": "基隆美術館1樓、M樓",
@@ -27,22 +27,9 @@
    "sort_order": 2
   },
   {
-   "id": "evt-20261226-03",
-   "title": "彩虹故事屋《小火車耶誕快樂》",
-   "start_date": "2026-12-26",
-   "end_date": "2026-12-26",
-   "city": "新北市",
-   "venue": "三重兒童親子分館2F親子共讀區",
-   "highlight": "12/26 14:00-15:00親子共讀說故事，室內坐著聽最適合約1歲幼兒",
-   "fee": "免費",
-   "source_url": "https://www.library.ntpc.gov.tw/singlehtml/ActvInfo?cntId=f9e58dd5a448471da996479a3039343d",
-   "source_name": "新北市立圖書館",
-   "sort_order": 3
-  },
-  {
-   "id": "evt-20261226-04",
+   "id": "evt-20261227-03",
    "title": "臺北・日常 teamLab《彩繪城鎮》",
-   "start_date": "2026-12-26",
+   "start_date": "2026-12-27",
    "end_date": "2026-12-27",
    "city": "臺北市",
    "venue": "臺北市政府市政大樓西區3樓",
@@ -50,12 +37,12 @@
    "fee": "需預約",
    "source_url": "https://futurepark.team-lab.cn/places/taipei-city-town/",
    "source_name": "teamLab／臺北市政府青年局",
-   "sort_order": 4
+   "sort_order": 3
   },
   {
-   "id": "evt-20261226-05",
+   "id": "evt-20261227-04",
    "title": "台北當代藝術館親子日免票參觀",
-   "start_date": "2026-12-26",
+   "start_date": "2026-12-27",
    "end_date": "2026-12-27",
    "city": "臺北市",
    "venue": "台北當代藝術館",
@@ -63,12 +50,12 @@
    "fee": "免費",
    "source_url": "https://www.mocataipei.org.tw/tw/Visit/%E6%99%82%E9%96%93%E8%88%87%E7%A5%A8%E5%83%B9",
    "source_name": "台北當代藝術館",
-   "sort_order": 5
+   "sort_order": 4
   },
   {
-   "id": "evt-20261226-06",
+   "id": "evt-20261227-05",
    "title": "想．玩：好奇球之旅",
-   "start_date": "2026-12-26",
+   "start_date": "2026-12-27",
    "end_date": "2026-12-27",
    "city": "臺北市",
    "venue": "國立臺灣科學教育館7F東側特展區",
@@ -76,12 +63,12 @@
    "fee": "需購票",
    "source_url": "https://www.ntsec.gov.tw/article/detail.aspx?a=6197",
    "source_name": "國立臺灣科學教育館",
-   "sort_order": 6
+   "sort_order": 5
   },
   {
-   "id": "evt-20261226-07",
+   "id": "evt-20261227-06",
    "title": "2026新北歡樂耶誕城・府中廣場耶誕行旅樂園",
-   "start_date": "2026-12-26",
+   "start_date": "2026-12-27",
    "end_date": "2026-12-27",
    "city": "新北市",
    "venue": "板橋府中廣場",
@@ -89,12 +76,12 @@
    "fee": "免費",
    "source_url": "https://christmasland.ntpc.gov.tw/online-offline-events-detail.php?i=6",
    "source_name": "新北歡樂耶誕城官方網站",
-   "sort_order": 7
+   "sort_order": 6
   },
   {
-   "id": "evt-20261226-08",
+   "id": "evt-20261227-07",
    "title": "巴魯巴的謎題",
-   "start_date": "2026-12-26",
+   "start_date": "2026-12-27",
    "end_date": "2026-12-27",
    "city": "桃園市",
    "venue": "桃園市兒童美術館",
@@ -102,12 +89,12 @@
    "fee": "需購票",
    "source_url": "https://culture.tycg.gov.tw/News_Content.aspx?n=11103&s=2074441",
    "source_name": "桃園市政府文化局",
-   "sort_order": 8
+   "sort_order": 7
   },
   {
-   "id": "evt-20261226-09",
+   "id": "evt-20261227-08",
    "title": "臺北典藏植物園免費參觀",
-   "start_date": "2026-12-26",
+   "start_date": "2026-12-27",
    "end_date": "2026-12-27",
    "city": "臺北市",
    "venue": "臺北典藏植物園（中山區濱江街16號，花博新生園區）",
@@ -115,20 +102,7 @@
    "fee": "免費",
    "source_url": "https://www.future.url.tw/news",
    "source_name": "臺北典藏植物園官網",
-   "sort_order": 9
-  },
-  {
-   "id": "evt-20261226-10",
-   "title": "2026五分港溪秋之大地藝術祭閉幕",
-   "start_date": "2026-12-26",
-   "end_date": "2026-12-26",
-   "city": "臺北市",
-   "venue": "北投洲美農地稻浪舞台、五分港溪沿岸",
-   "highlight": "12/26最後一天戶外全天開放，下午閉幕拾穗割稻（確切時間官網未公告），幼兒以推車看88支稻草人與田野作品為主，割稻本身不適合幼兒",
-   "fee": "免費",
-   "source_url": "https://bwataipei.org/2026-wufengang-river-art-festival/",
-   "source_name": "臺北市最美河川文化推廣協會",
-   "sort_order": 10
+   "sort_order": 8
   }
  ]
 }
