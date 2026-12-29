@@ -1,10 +1,10 @@
 {
  "events": [
   {
-   "id": "evt-20261228-01",
+   "id": "evt-20261229-01",
    "title": "LOOK! KEELUNG｜奇幻基隆・精彩不打羊",
-   "start_date": "2026-12-28",
-   "end_date": "2026-12-28",
+   "start_date": "2026-12-29",
+   "end_date": "2026-12-29",
    "city": "基隆市",
    "venue": "海洋廣場、富狗橋至銀蛇橋沿線田寮河兩岸",
    "highlight": "17:30-23:00亮燈，展期至2027-02-28，沿河找海羊等童趣光影角色，推車散步看燈最適合幼兒",
@@ -14,17 +14,30 @@
    "sort_order": 1
   },
   {
-   "id": "evt-20261228-02",
-   "title": "巴魯巴的謎題",
-   "start_date": "2026-12-28",
-   "end_date": "2026-12-28",
-   "city": "桃園市",
-   "venue": "桃園市兒童美術館（中壢區高鐵南路二段90號）",
-   "highlight": "週一有開09:30-17:00（週二休館），展期至2027-05-23；放大甜甜圈、聲音與光影裝置，未滿18歲免費、成人全票100元",
+   "id": "evt-20261229-02",
+   "title": "想．玩：好奇球之旅",
+   "start_date": "2026-12-29",
+   "end_date": "2026-12-29",
+   "city": "臺北市",
+   "venue": "國立臺灣科學教育館7樓東側（士林區士商路189號）",
+   "highlight": "週二有開09:00-17:00（週一休館），展期至2027-11-14；門票送肖楠木好奇球滾機關，含3-6樓常設展，嬰兒車須停指定區",
    "fee": "需購票",
-   "source_url": "https://culture.tycg.gov.tw/News_Content.aspx?n=11103&s=2074441",
-   "source_name": "桃園市政府文化局",
+   "source_url": "https://www.ntsec.gov.tw/article/detail.aspx?a=6182",
+   "source_name": "國立臺灣科學教育館",
    "sort_order": 2
+  },
+  {
+   "id": "evt-20261229-03",
+   "title": "teamLab《彩繪城鎮》",
+   "start_date": "2026-12-29",
+   "end_date": "2026-12-29",
+   "city": "臺北市",
+   "venue": "臺北市政大樓西區3樓（信義區市府路1號）",
+   "highlight": "試營運中，週二至週日09:00-17:00，特別展區09:30-11:30、13:00-16:30免費需預約；孩子塗鴉進入光影城鎮，區內不可推嬰兒車",
+   "fee": "需預約",
+   "source_url": "https://futurepark.team-lab.cn/places/taipei-city-town/",
+   "source_name": "teamLab官方",
+   "sort_order": 3
   }
  ]
 }
