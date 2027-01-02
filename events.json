@@ -1,19 +1,6 @@
 {
  "events": [
   {
-   "id": "evt-20270101-01",
-   "title": "故宮北院元旦免費參觀（第一展覽館）",
-   "start_date": "2027-01-01",
-   "end_date": "2027-01-01",
-   "city": "臺北市",
-   "venue": "國立故宮博物院北部院區第一展覽館（士林區至善路二段221號）",
-   "highlight": "1/1元旦09:00-17:00免費參觀（16:30停止售票換票）；B1兒童學藝中心免費、全齡親子可入，室內雨備",
-   "fee": "免費",
-   "source_url": "https://www.npm.gov.tw/Articles.aspx?sno=02007001",
-   "source_name": "國立故宮博物院",
-   "sort_order": 1
-  },
-  {
    "id": "evt-20270101-02",
    "title": "LOOK! KEELUNG｜奇幻基隆・精彩不打羊",
    "start_date": "2027-01-01",
@@ -24,7 +11,7 @@
    "fee": "免費",
    "source_url": "https://klctb.klcg.gov.tw/News_Content.aspx?n=7488&s=19216",
    "source_name": "基隆市文化觀光局",
-   "sort_order": 2
+   "sort_order": 1
   },
   {
    "id": "evt-20270101-03",
@@ -37,7 +24,7 @@
    "fee": "需購票",
    "source_url": "https://www.ntsec.gov.tw/article/detail.aspx?a=6182",
    "source_name": "國立臺灣科學教育館",
-   "sort_order": 3
+   "sort_order": 2
   },
   {
    "id": "evt-20270101-04",
@@ -50,7 +37,7 @@
    "fee": "需預約",
    "source_url": "https://futurepark.team-lab.cn/places/taipei-city-town/",
    "source_name": "teamLab官方",
-   "sort_order": 4
+   "sort_order": 3
   }
  ]
 }
